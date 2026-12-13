@@ -1,0 +1,26 @@
+name: Téléchargements
+on:
+  push:
+    branches: [main]
+    paths: [update.json]
+permissions:
+  contents: write
+concurrency: publication
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er .version update.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "$(jq -er .sha256 update.json)  Echo.exe" | sha256sum -c -
+          if ! gh release view "v$version" >/dev/null 2>&1; then
+            gh release create "v$version" Echo.exe update.json --target "$(git rev-parse HEAD)" --title "Echo RP $version" --notes "Télécharge Echo.exe dans un dossier accessible en écriture. Les prochaines mises à jour seront proposées au lancement." --latest
+          fi
+
