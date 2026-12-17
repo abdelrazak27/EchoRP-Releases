@@ -1,7 +1,11 @@
-# Echo RP pour Windows
+# Dialto pour Windows
 
-[Télécharger Echo.exe](https://github.com/abdelrazak27/EchoRP-Releases/releases/latest/download/Echo.exe)
+[Télécharger Dialto](https://github.com/abdelrazak27/EchoRP-Releases/releases/latest/download/Dialto.exe)
 
-Windows x64 avec .NET Framework 4.8. Place Echo.exe dans un dossier accessible en écriture. Le programme est non signé.
+Deux langues. Une seule scène. Traduction RP français ↔ anglais pour Windows x64 avec .NET Framework 4.8.
 
-Pour passer de la version 1.7.0, ferme Echo et remplace ton ancien Echo.exe une fois. Tes préférences restent sur ton PC. Les versions suivantes te proposeront la mise à jour au démarrage.
+Place **Dialto.exe** sur ton Bureau et lance-le. Au premier démarrage, le programme s’installe dans ton dossier utilisateur et laisse un raccourci **Dialto**. Si un raccourci ou une installation existe déjà, le fichier original reste en place. Pour utiliser la version portable, lance-la depuis un autre dossier accessible en écriture.
+
+Tu utilises déjà Echo ? Accepte la mise à jour proposée au lancement. Le téléchargement Echo.exe reste disponible pour la compatibilité des anciennes versions. Tes préférences restent sur ton PC.
+
+Le programme est non signé. Utilise uniquement les fichiers publiés ici.
