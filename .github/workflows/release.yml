@@ -20,7 +20,8 @@ jobs:
           version=$(jq -er .version update.json)
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           echo "$(jq -er .sha256 update.json)  Echo.exe" | sha256sum -c -
+          cp Echo.exe Dialto.exe
           if ! gh release view "v$version" >/dev/null 2>&1; then
-            gh release create "v$version" Echo.exe update.json --target "$(git rev-parse HEAD)" --title "Echo RP $version" --notes "Télécharge Echo.exe dans un dossier accessible en écriture. Les prochaines mises à jour seront proposées au lancement." --latest
+            gh release create "v$version" Dialto.exe Echo.exe update.json --target "$(git rev-parse HEAD)" --title "Dialto $version" --notes "Télécharge Dialto.exe. Sur le Bureau, lance-le une fois pour créer le raccourci Dialto. Echo.exe est réservé aux anciennes installations. Les prochaines mises à jour seront proposées au lancement." --latest
           fi
 
